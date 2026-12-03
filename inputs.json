@@ -1,0 +1,100 @@
+{
+  "scale": [
+    {
+      "id": "m1",
+      "kind": "legacy",
+      "package": "W7",
+      "spanMm": 1900
+    },
+    {
+      "id": "m2",
+      "kind": "tagged",
+      "package": "B1",
+      "spanMm": 1550
+    },
+    {
+      "id": "m3",
+      "kind": "tagged",
+      "package": "B2",
+      "spanMm": 1700
+    }
+  ],
+  "inventory": [
+    {
+      "id": "sp",
+      "kind": "split",
+      "package": "W7",
+      "items": [
+        "B1",
+        "B2"
+      ]
+    }
+  ],
+  "legs": [
+    {
+      "id": "l1",
+      "car": "A",
+      "owners": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "l2",
+      "car": "B",
+      "owners": [
+        "P1"
+      ]
+    }
+  ],
+  "racks": [
+    {
+      "id": "R7",
+      "car": "A",
+      "long": true,
+      "slots": 2
+    },
+    {
+      "id": "R7",
+      "car": "B",
+      "long": false,
+      "slots": 1
+    }
+  ],
+  "cargo": [
+    {
+      "id": "g1",
+      "kind": "loaded",
+      "leg": "l1",
+      "item": "B1"
+    },
+    {
+      "id": "g2",
+      "kind": "unloaded",
+      "leg": "l1",
+      "item": "B1"
+    }
+  ],
+  "passes": [
+    {
+      "id": "p1",
+      "owner": "P1",
+      "item": "B1",
+      "maySeparate": false
+    },
+    {
+      "id": "p2",
+      "owner": "P2",
+      "item": "B2",
+      "maySeparate": true
+    }
+  ],
+  "claimDesk": [
+    {
+      "id": "c1",
+      "leg": "l1",
+      "item": "B1",
+      "kind": "received"
+    }
+  ]
+}
