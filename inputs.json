@@ -17,6 +17,12 @@
       "kind": "tagged",
       "package": "B2",
       "spanMm": 1700
+    },
+    {
+      "id": "m4",
+      "kind": "tagged",
+      "package": "B3",
+      "spanMm": 1680
     }
   ],
   "inventory": [
@@ -45,6 +51,23 @@
       "owners": [
         "P1"
       ]
+    },
+    {
+      "id": "l3",
+      "car": "C",
+      "owners": [
+        "P2",
+        "P3"
+      ],
+      "departure": 21
+    },
+    {
+      "id": "l4",
+      "car": "D",
+      "owners": [
+        "P1"
+      ],
+      "departure": 28
     }
   ],
   "racks": [
@@ -59,6 +82,18 @@
       "car": "B",
       "long": false,
       "slots": 1
+    },
+    {
+      "id": "R9",
+      "car": "C",
+      "maxSpanMm": 1800,
+      "slots": 1
+    },
+    {
+      "id": "RC",
+      "car": "D",
+      "maxSpanMm": 1600,
+      "slots": 1
     }
   ],
   "cargo": [
@@ -66,13 +101,15 @@
       "id": "g1",
       "kind": "loaded",
       "leg": "l1",
-      "item": "B1"
+      "item": "B1",
+      "at": 4
     },
     {
       "id": "g2",
       "kind": "unloaded",
       "leg": "l1",
-      "item": "B1"
+      "item": "B1",
+      "at": 16
     }
   ],
   "passes": [
@@ -87,6 +124,12 @@
       "owner": "P2",
       "item": "B2",
       "maySeparate": true
+    },
+    {
+      "id": "p3",
+      "owner": "P3",
+      "item": "B3",
+      "maySeparate": false
     }
   ],
   "claimDesk": [
@@ -94,7 +137,122 @@
       "id": "c1",
       "leg": "l1",
       "item": "B1",
-      "kind": "received"
+      "kind": "received",
+      "at": 16
+    }
+  ],
+  "handoverPlans": [
+    {
+      "id": "p2-c",
+      "ticket": "p2",
+      "leg": "l3",
+      "facility": "R9",
+      "deadline": 21,
+      "alternateDelivery": true
+    },
+    {
+      "id": "p3-c",
+      "ticket": "p3",
+      "leg": "l3",
+      "facility": "R9",
+      "deadline": 21,
+      "alternateDelivery": false
+    },
+    {
+      "id": "p1-later",
+      "ticket": "p1",
+      "leg": "l4",
+      "facility": "RC",
+      "deadline": 28,
+      "alternateDelivery": false
+    }
+  ],
+  "deskEvents": [
+    {
+      "id": "v1",
+      "kind": "change-request",
+      "ticket": "p2",
+      "at": 18,
+      "sameRackScope": "R9"
+    },
+    {
+      "id": "v2",
+      "kind": "change-request",
+      "ticket": "p3",
+      "at": 18,
+      "sameRackScope": "R9"
+    },
+    {
+      "id": "v3",
+      "kind": "received-for-transfer",
+      "leg": "l3",
+      "item": "B2",
+      "at": 18
+    },
+    {
+      "id": "v4",
+      "kind": "received-for-transfer",
+      "leg": "l3",
+      "item": "B3",
+      "at": 18
+    }
+  ],
+  "replays": [
+    {
+      "case": "keep-original-connection",
+      "after": [
+        {
+          "kind": "allocation-accepted",
+          "ticket": "p2",
+          "leg": "l3",
+          "at": 19
+        },
+        {
+          "kind": "loaded",
+          "leg": "l3",
+          "item": "B2",
+          "at": 20
+        },
+        {
+          "kind": "decline-rebook",
+          "ticket": "p3",
+          "at": 20
+        },
+        {
+          "kind": "received",
+          "leg": "l3",
+          "item": "B2",
+          "at": 35
+        }
+      ]
+    },
+    {
+      "case": "let-independent-travel",
+      "after": [
+        {
+          "kind": "separate-delivery-accepted",
+          "ticket": "p2",
+          "at": 19
+        },
+        {
+          "kind": "allocation-accepted",
+          "ticket": "p3",
+          "leg": "l3",
+          "at": 19
+        },
+        {
+          "kind": "loaded",
+          "leg": "l3",
+          "item": "B3",
+          "at": 20
+        },
+        {
+          "kind": "received",
+          "leg": "l3",
+          "item": "B3",
+          "at": 35
+        }
+      ]
     }
   ]
 }
