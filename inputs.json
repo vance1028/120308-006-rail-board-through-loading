@@ -219,6 +219,26 @@
       "leg": "l3",
       "item": "B3",
       "at": 18
+    },
+    {
+      "kind": "passenger-boarded",
+      "owner": "P2",
+      "ticket": "p2",
+      "leg": "l3",
+      "at": 18
+    },
+    {
+      "kind": "passenger-boarded",
+      "owner": "P3",
+      "ticket": "p3",
+      "leg": "l3",
+      "at": 18
+    },
+    {
+      "kind": "wrong-rack-number-observed",
+      "rack": "R7",
+      "car": "B",
+      "at": 18
     }
   ],
   "replays": [
@@ -243,15 +263,34 @@
           "at": 20
         },
         {
+          "kind": "unloaded",
+          "leg": "l3",
+          "item": "B2",
+          "at": 34
+        },
+        {
           "kind": "received",
           "leg": "l3",
           "item": "B2",
           "at": 35
         },
         {
+          "kind": "claimed",
+          "leg": "l3",
+          "item": "B2",
+          "by": "P2",
+          "at": 35
+        },
+        {
           "kind": "capacity-request",
           "ticket": "p4",
           "leg": "l3",
+          "at": 36
+        },
+        {
+          "kind": "board-finding-asked",
+          "ticket": "p2",
+          "item": "B2",
           "at": 36
         }
       ]
@@ -262,7 +301,12 @@
         {
           "kind": "separate-delivery-accepted",
           "ticket": "p2",
-          "at": 19
+          "at": 19,
+          "owner": "P2",
+          "previouslyOn": [
+            "l1",
+            "B2"
+          ]
         },
         {
           "kind": "allocation-accepted",
@@ -277,21 +321,40 @@
           "at": 20
         },
         {
-          "kind": "received",
-          "leg": "l3",
-          "item": "B3",
-          "at": 35
-        },
-        {
           "kind": "separate-shipment-pending",
           "ticket": "p2",
           "item": "B2",
           "at": 21
         },
         {
+          "kind": "unloaded",
+          "leg": "l3",
+          "item": "B3",
+          "at": 34
+        },
+        {
+          "kind": "received",
+          "leg": "l3",
+          "item": "B3",
+          "at": 35
+        },
+        {
+          "kind": "claimed",
+          "leg": "l3",
+          "item": "B3",
+          "by": "P3",
+          "at": 35
+        },
+        {
           "kind": "capacity-request",
           "ticket": "p4",
           "leg": "l3",
+          "at": 36
+        },
+        {
+          "kind": "board-finding-asked",
+          "ticket": "p2",
+          "item": "B2",
           "at": 36
         }
       ]
